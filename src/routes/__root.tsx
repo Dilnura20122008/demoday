@@ -1,0 +1,8 @@
+import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { EduproProvider } from "@/contexts/edupro-context";
+import { AppLayout } from "@/components/edupro/layout";
+import appCss from "../styles.css?url";
+function NotFoundComponent() { return <EduproProvider><AppLayout><div className="mx-auto grid min-h-[70vh] max-w-3xl place-items-center px-4 text-center"><div><h1 className="edu-title text-8xl">404</h1><p className="mt-4 text-xl text-muted-foreground">Page not found</p><Link to="/" className="edu-btn edu-primary mt-8">Go home</Link></div></div></AppLayout></EduproProvider>; }
+export const Route = createRootRoute({ head: () => ({ meta: [{ charSet: "utf-8" },{ name: "viewport", content: "width=device-width, initial-scale=1" },{ title: "EDUPRO — Modern Education Platform" },{ name: "description", content: "Multilingual premium education platform with courses, teachers, video lessons, auth, dashboard and mock payments." },{ property: "og:title", content: "EDUPRO Education Platform" },{ property: "og:description", content: "Learn Math, Physics, Programming and more with expert teachers." },{ property: "og:type", content: "website" }], links: [{ rel: "stylesheet", href: appCss }] }), shellComponent: RootShell, component: RootComponent, notFoundComponent: NotFoundComponent });
+function RootShell({ children }: { children: React.ReactNode }) { return <html lang="en"><head><HeadContent /></head><body>{children}<Scripts /></body></html>; }
+function RootComponent() { return <EduproProvider><AppLayout><Outlet /></AppLayout></EduproProvider>; }
